@@ -1,0 +1,13 @@
+.env*
+.git
+.tools
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage
+bootstrap/cache/*.php
+.phpunit.cache
+playwright-report
+test-results
