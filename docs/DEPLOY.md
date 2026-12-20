@@ -11,10 +11,10 @@ You need PHP 8.2 or newer with `pdo_pgsql` (check with `php -m`), Composer, Git,
 
 ## 1. Get the code and one app key
 
-If Vercel deploys `main` automatically, do not merge the pull request yet. Merging puts the new code on the old tables. Work from the branch:
+The new code is already on `main`. If Vercel deployed it automatically, the live site shows errors until steps 4 and 5 are done, because the database still has the old tables. To bring the old site back in the meantime, roll back to the previous deployment in Vercel.
 
 ```powershell
-git clone -b revise/sop-alignment https://github.com/prominence26/Retechno.git
+git clone https://github.com/prominence26/Retechno.git
 cd Retechno
 composer install
 Copy-Item .env.example .env
@@ -89,7 +89,7 @@ In Vercel, set these for **Production**:
 
 Delete the old `DATABASE_URL` and `RETECHO_*` variables. The other settings are in `Dockerfile.vercel`.
 
-Then merge the pull request into `main`. If Vercel does not start a deploy by itself, deploy `main` from the Vercel dashboard. `vercel.json` tells Vercel to build `Dockerfile.vercel`.
+Then deploy the latest `main` from the Vercel dashboard. If it was already deployed, redeploy it, because new variables only apply to a new deployment. `vercel.json` tells Vercel to build `Dockerfile.vercel`.
 
 ## 6. Check the live site
 
