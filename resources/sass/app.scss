@@ -12,3 +12,8 @@
     height: 56px;
     object-fit: cover;
 }
+
+// Keeps the line breaks that a user typed.
+.pre-line {
+    white-space: pre-line;
+}
