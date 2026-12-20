@@ -41,7 +41,7 @@ function display(field:string,value:unknown) {
   }
   if(field==='payment'&&value&&typeof value==='object'){
     const item=value as {status:string;simulated:boolean};
-    return label(item.status)+(item.simulated?' · Simulated':'');
+    return label(item.status)+(item.simulated?' · Test payment':'');
   }
   const content=text(value);
   return content.length>100?<details><summary>{content.slice(0,95)}…</summary><p style={{overflowWrap:'anywhere'}}>{content}</p></details>:content;

@@ -386,6 +386,54 @@ class MarketplaceTest extends TestCase
         $this->assertSame(0, $this->buyer->unreadNotifications()->count());
     }
 
+    public function test_rate_limits_are_counted_per_action(): void
+    {
+        for ($i = 0; $i < 8; $i++) $this->getJson('/api/v1/search/suggestions?q=lap')->assertOk();
+        $this->post('/login', ['login' => 'buyer', 'password' => 'local-password-123'])->assertRedirect('/');
+
+        $listing = $this->publish();
+        $thread = Conversation::create(['device_listing_id' => $listing->id, 'seller_id' => $this->seller->id, 'buyer_id' => $this->buyer->id]);
+        $this->actingAs($this->buyer);
+        for ($i = 0; $i < 12; $i++) $this->getJson('/messages/'.$thread->id.'/poll')->assertOk();
+        $this->reserve($listing);
+
+        auth()->logout();
+        for ($i = 0; $i < 7; $i++) $this->post('/login', ['login' => 'buyer', 'password' => 'wrong'])->assertRedirect();
+        $this->post('/login', ['login' => 'buyer', 'password' => 'wrong'])->assertTooManyRequests();
+    }
+
+    public function test_phone_photos_and_palette_pngs_are_accepted(): void
+    {
+        $this->submit(['images' => [UploadedFile::fake()->image('phone.jpg', 4032, 3024)]])->assertRedirect('/sell');
+
+        $palette = imagecreate(40, 30);
+        imagecolorallocate($palette, 255, 0, 0);
+        ob_start();
+        imagepng($palette);
+        $png = UploadedFile::fake()->createWithContent('palette.png', ob_get_clean());
+        $this->submit(['serial' => 'OEM123457', 'images' => [$png]])->assertRedirect('/sell');
+    }
+
+    #[DataProvider('photoRotations')]
+    public function test_photo_rotation_is_applied(int $orientation, array $red): void
+    {
+        $image = imagecreatetruecolor(400, 300);
+        imagefilledrectangle($image, 0, 0, 100, 100, 0xFF0000);
+        ob_start();
+        imagejpeg($image);
+        $jpeg = ob_get_clean();
+        $exif = "Exif\0\0MM\0*\0\0\0\x08\0\x01\x01\x12\0\x03\0\0\0\x01\0".chr($orientation)."\0\0\0\0\0\0";
+        $jpeg = substr($jpeg, 0, 2)."\xFF\xE1".pack('n', strlen($exif) + 2).$exif.substr($jpeg, 2);
+        $this->submit(['images' => [UploadedFile::fake()->createWithContent('photo.jpg', $jpeg)]])->assertRedirect('/sell');
+
+        $stored = imagecreatefromstring(Storage::disk('local')->get(DeviceListing::firstOrFail()->images()->value('path')));
+        $this->assertSame($orientation === 3 ? [400, 300] : [300, 400], [imagesx($stored), imagesy($stored)]);
+        $this->assertGreaterThan(200, imagecolorat($stored, ...$red) >> 16 & 0xFF);
+    }
+
+    // The red square starts top-left; each entry is where it must land.
+    public static function photoRotations(): array { return [[3, [370, 270]], [6, [270, 30]], [8, [30, 370]]]; }
+
     private function user(string $username,string $role='buyer'): User
     {
         $user=User::create(['name'=>ucfirst($username),'email'=>$username.'@example.test','username'=>$username,'password'=>'local-password-123']);

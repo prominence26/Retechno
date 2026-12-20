@@ -41,7 +41,7 @@ class AccountController
             'email' => ['required','email','max:254',Rule::unique('users')->ignore($user)],
             'current_password' => $user->email === $request->input('email') ? 'nullable' : 'required|current_password',
             'bio' => 'nullable|string|max:1000', 'leaderboard' => 'required|boolean', 'notifications' => 'required|boolean',
-            'avatar' => 'nullable|image|mimes:jpeg,png,webp|max:3072|dimensions:max_width=4000,max_height=4000']);
+            'avatar' => 'nullable|image|mimes:jpeg,png,webp|max:3072|dimensions:max_width=4700,max_height=4700']);
         $changed = $data['email'] !== $user->email;
         $path = $request->hasFile('avatar') ? app(SafeImage::class)->store($request->file('avatar'), 'avatars') : null;
         try {
@@ -97,7 +97,7 @@ class AccountController
         abort_unless($payments->simulatorEnabled(), 403);
         $data = $request->validate(['amount' => 'required|integer|between:1000,10000000']);
         $wallet->topUp($request->user(), $data['amount']);
-        return back()->with('success', 'Simulated top-up posted.');
+        return back()->with('success', 'Test funds added.');
     }
 
     public function method(Request $request, PaymentService $payments)

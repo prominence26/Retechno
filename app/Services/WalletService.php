@@ -22,7 +22,7 @@ class WalletService
     {
         $wallet = $this->locked($order->buyer_id);
         if ($wallet->simulatedBalance() < $order->total) {
-            throw ValidationException::withMessages(['payment' => 'The simulated wallet balance is too low.']);
+            throw ValidationException::withMessages(['payment' => 'The test wallet balance is too low.']);
         }
         $wallet->transactions()->create(['amount' => -$order->total, 'kind' => 'purchase',
             'status' => 'posted', 'simulated' => true, 'order_id' => $order->id]);

@@ -156,11 +156,11 @@ export function Metrics({impact}: {impact:Impact}) {
 }
 
 export function ImpactSummary({impact,impactDemo,impactPersonal,showLink=false}: ImpactDashboard & {showLink?:boolean}) {
-  const title=impactDemo ? (impactPersonal?'Your demo impact':'Demo environmental impact')
+  const title=impactDemo ? (impactPersonal?'Your estimated impact':'Estimated environmental impact')
     : (impactPersonal?'Your environmental impact':'Our environmental impact');
-  const detail=impactDemo ? (impact.transactions===1 ? 'Estimated from one item in a completed simulated order.'
-    : impact.transactions>0 ? 'Estimated from '+impact.transactions+' items in completed simulated orders.'
-    : 'Completed simulated orders contribute to this demo.')
+  const detail=impactDemo ? (impact.transactions===1 ? 'Estimated from one item in a completed sample order.'
+    : impact.transactions>0 ? 'Estimated from '+impact.transactions+' items in completed sample orders.'
+    : 'Completed sample orders contribute to these estimates.')
     : 'Estimated from eligible completed marketplace purchases.';
 
   return <section className="impact-panel">

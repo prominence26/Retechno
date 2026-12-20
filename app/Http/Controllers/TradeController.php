@@ -104,7 +104,7 @@ class TradeController
     {
         $data = $request->validate(['status' => 'required|in:pending,succeeded,failed,cancelled']);
         $payments->simulate($request->user(), $order, $data['status']);
-        return back()->with('success', 'Simulation updated.');
+        return back()->with('success', 'Test payment updated.');
     }
 
     public function gateway(Request $request, Order $order, PaymentService $payments)

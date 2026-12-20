@@ -43,7 +43,7 @@ export default function Product({product,similar}: {product:ProductType;similar:
     </div>
     <div className="two-cols spaced">
       <section className="panel"><h2>Hardware specifications</h2><table><tbody>{specs.map(([key,value])=><tr key={key}><th scope="row">{key}</th><td>{value}</td></tr>)}</tbody></table></section>
-      <section className="panel stack"><h2>Verification details</h2><p>{product.demo?'The device details, references, and environmental estimates are demonstration data.':'The submitted specifications were checked against a reviewed device profile. The serial format check cannot establish physical authenticity.'}</p>
+      <section className="panel stack"><h2>Verification details</h2><p>{product.demo?'The device details, references, and environmental estimates are illustrative.':'The submitted specifications were checked against a reviewed device profile. The serial format check cannot establish physical authenticity.'}</p>
         {!own&&<><div><Button type="button" variant="outline" size="sm" onClick={()=>user?setReport(!report):router.visit('/login')} aria-expanded={report}><Flag size={15}/> Report listing</Button></div>
           {report&&<form className="form-stack" onSubmit={e=>{e.preventDefault();form.post(url+'/report',{preserveScroll:true,onSuccess:()=>{form.reset();setReport(false);}});}}><Field label="Reason"><select className="input" value={form.data.reason} onChange={e=>form.setData('reason',e.target.value)}>
             {Object.entries({hardware:'Suspicious hardware',description:'Misleading description',fraud:'Suspected fraud',images:'Inappropriate images',other:'Other concern'}).map(([v,c])=><option value={v} key={v}>{c}</option>)}</select></Field>

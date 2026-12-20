@@ -1,26 +1,31 @@
 # Retecho
 
-Retecho is a marketplace for second-hand electronics, refurbished devices, and repair parts. It combines seller-submitted hardware checks with a reproducible environmental ledger. The Laravel 11 monolith uses React, TypeScript, Inertia, Tailwind, shadcn/ui components, and PostgreSQL.
+[Live website](https://retecho-prominence26.vercel.app/)
 
-## Local preview
+Retecho is a website for buying and selling second-hand electronics and spare parts. Finding the right replacement part can be difficult, and usable electronics often go to waste. Retecho helps buyers find suitable parts and gives sellers a place to sell unused devices.
 
-When the workspace preview is running, open [Retecho](http://127.0.0.1:8000). The default development setup serves a clean catalog. The optional demonstration seeder creates clearly labeled fictional listings, a conversation, and a completed simulated order.
+## Features
 
-| Demo role | Username | Password |
-|---|---|---|
-| Buyer | demo_buyer | Retecho-demo-only-2026 |
-| Seller | demo_seller | Retecho-demo-only-2026 |
-| Parts seller | demo_parts | Retecho-demo-only-2026 |
+- Register, log in, and log out
+- Search, filter, and compare products
+- Create, edit, and delete product listings
+- Hardware specification checks and photo uploads
+- Chat, cart, test checkout, and order tracking
+- Environmental impact estimates
+- Admin dashboard
 
-The same account can purchase after enrolling as a seller. Administrators are provisioned through the server console. See [installation](INSTALLATION.md).
+## Tech stack
 
-## Project guide
+Laravel 11, PHP, React, Inertia.js, TypeScript, Tailwind CSS, and PostgreSQL (Neon). The website is hosted on Vercel.
 
-- [Installation](INSTALLATION.md)
-- [Database](DATABASE.md)
-- [Architecture](ARCHITECTURE.md)
-- [REST API](API_DOCUMENTATION.md)
-- [Testing](TESTING.md)
-- [Deployment](DEPLOYMENT.md)
+## Test accounts
 
-The generated image prompts are documented in [Architecture](ARCHITECTURE.md#imagery).
+| Role | Username |
+|---|---|
+| Buyer | demo_buyer |
+| Seller | demo_seller |
+| Parts seller | demo_parts |
+
+Password for all three accounts is `Retecho-demo-only-2026`.
+
+Use these accounts to try the website. Payments use test funds, the sample images are AI-generated, and verification emails require an SMTP provider.

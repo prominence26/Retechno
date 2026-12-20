@@ -40,9 +40,9 @@ test('buyer cart, pending order, failed simulation, and released inventory', asy
   await expect(page.getByRole('heading',{name:'Shopping cart'})).toBeVisible();
   await page.getByLabel('Shipping address',{exact:true}).fill('100 Demo Street, Jakarta, Indonesia');
   await page.getByRole('button',{name:'Create order'}).click();
-  await expect(page.getByText('Choose an outcome for this local payment simulation.')).toBeVisible();
-  await page.getByRole('button',{name:'Simulate failed'}).click();
-  await expect(page.getByText('Simulation updated.')).toBeVisible();
+  await expect(page.getByText('Choose a test payment outcome. No money is charged.')).toBeVisible();
+  await page.getByRole('button',{name:'Test failure'}).click();
+  await expect(page.getByText('Test payment updated.')).toBeVisible();
   await expect(page.getByText('Failed',{exact:true}).first()).toBeVisible();
   await page.goto('/buy?q=VoltCell');
   await expect(page.getByRole('heading',{name:'VoltCell Replacement Battery'})).toBeVisible();
@@ -63,7 +63,7 @@ test('mobile bottom navigation and no horizontal overflow', async ({page}) => {
 
 test('demo environmental impact shows the ledger and a worked example', async ({page}) => {
   await page.goto('/impact');
-  await expect(page.getByRole('heading',{name:'Demo environmental impact'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Estimated environmental impact'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Impact by category'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'How the estimates are calculated'})).toBeVisible();
   await expect(page.getByRole('heading',{name:/Worked example/})).toBeVisible();

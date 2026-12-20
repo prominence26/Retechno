@@ -34,7 +34,7 @@ export default function Home({categories,featured,recent,recommended,impact,impa
     </section>
 
     <div className="home-section"><ImpactSummary impact={impact} impactDemo={impactDemo} impactPersonal={impactPersonal} showLink/></div>
-    {user && <section className="home-section"><div className="panel wallet-summary"><div className="inline-icon"><Wallet size={24}/><div><h2>Welcome, {user.name}</h2><p>Simulated wallet · {money(balance)}</p></div></div><Button asChild variant="outline"><Link href="/account">My account</Link></Button></div></section>}
+    {user && <section className="home-section"><div className="panel wallet-summary"><div className="inline-icon"><Wallet size={24}/><div><h2>Welcome, {user.name}</h2><p>Wallet balance (test funds) · {money(balance)}</p></div></div><Button asChild variant="outline"><Link href="/account">My account</Link></Button></div></section>}
     {recommended.length>0&&<section className="home-section"><SectionHeading title="Recommended for you" link="/buy"/><Products items={recommended}/></section>}
     {recent.length>0&&<section className="home-section"><SectionHeading title="Recently listed" link="/buy?sort=newest" action="See what’s new"/><Products items={recent}/></section>}
   </Layout>;

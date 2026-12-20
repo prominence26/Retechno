@@ -19,6 +19,17 @@ class SafeImage
         $height = imagesy($image);
         $scale = min(1, 1600 / max($width, $height));
         if ($scale < 1) $image = imagescale($image, (int) round($width * $scale), (int) round($height * $scale));
+        // WebP needs true color, and re-encoding drops the EXIF rotation that phones rely on.
+        if ($image) {
+            imagepalettetotruecolor($image);
+            $exif = function_exists('exif_read_data') ? @exif_read_data($file->getRealPath()) : false;
+            $image = match ($exif['Orientation'] ?? 1) {
+                3 => imagerotate($image, 180, 0),
+                6 => imagerotate($image, -90, 0),
+                8 => imagerotate($image, 90, 0),
+                default => $image,
+            };
+        }
         ob_start();
         $ok = $image && imagewebp($image, null, 85);
         $encoded = ob_get_clean();

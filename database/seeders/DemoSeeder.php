@@ -43,7 +43,7 @@ class DemoSeeder extends Seeder
                 $data = ['model_identifier' => $identifier, 'manufacturer' => $brandName,
                     'serial' => 'DEMO-'.strtoupper($slug).'-0001','ram' => $ram, 'storage' => $storage,'architecture' => $architecture,
                     'battery_health' => $health, 'price' => $price, 'condition' => $condition, 'title' => $title,
-                    'description' => 'An illustrative refurbished '.$modelName.' listing for exploring Retecho’s hardware checks and checkout. The device, reference measurements, and photography are demonstration material.'];
+                    'description' => 'An illustrative refurbished '.$modelName.' listing for exploring Retecho’s hardware checks and checkout. The device, reference measurements, and photography are illustrative.'];
                 $listing = app(ListingService::class)->create($owner, $data, ['demo/'.$slug.'.jpg'], true);
                 $listing->update(['featured' => $i < 4]);
                 if ($slug === 'laptop') $last = [$data,$owner,$listing];
@@ -56,10 +56,10 @@ class DemoSeeder extends Seeder
             $historical = app(ListingService::class)->create($owner, $data, ['demo/laptop.jpg'], true);
             $buyer->cart()->create()->listings()->attach($historical->id);
             app(WalletService::class)->topUp($buyer, 1000000);
-            $order = app(OrderService::class)->checkout($buyer, 'Demo address, Jakarta 10110', 'simulator');
+            $order = app(OrderService::class)->checkout($buyer, 'Sample address, Jakarta 10110', 'simulator');
             app(PaymentService::class)->simulate($buyer, $order, 'succeeded');
             $item = $order->items()->firstOrFail();
-            app(OrderService::class)->ship($owner, $item, ['courier' => 'Demo courier', 'tracking_number' => 'DEMO-001']);
+            app(OrderService::class)->ship($owner, $item, ['courier' => 'Sample courier', 'tracking_number' => 'SAMPLE-001']);
             app(OrderService::class)->complete($buyer, $item);
         });
     }
@@ -68,7 +68,7 @@ class DemoSeeder extends Seeder
     {
         $user = User::create(['name' => $name, 'username' => $username, 'email' => $username.'@example.test', 'password' => 'Retecho-demo-only-2026']);
         $user->forceFill(['role' => $role, 'demo' => true, 'email_verified_at' => now()])->save();
-        $user->profile()->create(['bio' => $role === 'seller' ? 'Demonstration seller for the Retecho catalog.' : null]);
+        $user->profile()->create(['bio' => $role === 'seller' ? 'Sample seller for the Retecho catalog.' : null]);
         return $user;
     }
 }

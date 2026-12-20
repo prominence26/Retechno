@@ -30,7 +30,7 @@ export default function Buyer({section, products=[],seller,impact,impactDemo=fal
     </Layout>;
   }
   if(section==='seller'&&seller)return <Layout title={seller.name}><PageHeading title={seller.name} detail={'@'+seller.username+' · Joined '+seller.joined}/>
-    <div className="panel stack"><div className="row"><Status tone={seller.demo?'neutral':'blue'}>{seller.demo?'Demo seller':'Seller'}</Status><span>{seller.rating===null?'No verified-purchase ratings yet':'★ '+Number(seller.rating).toFixed(1)}</span><span className="muted">{seller.completed} completed platform purchases</span></div>{seller.bio&&<p>{seller.bio}</p>}</div>
+    <div className="panel stack"><div className="row"><Status tone={seller.demo?'neutral':'blue'}>{seller.demo?'Sample seller':'Seller'}</Status><span>{seller.rating===null?'No verified-purchase ratings yet':'★ '+Number(seller.rating).toFixed(1)}</span><span className="muted">{seller.completed} completed platform purchases</span></div>{seller.bio&&<p>{seller.bio}</p>}</div>
     <section className="home-section"><SectionHeading title="Active listings"/><Products items={products}/></section>
     <section className="home-section panel"><h2>Verified-purchase reviews</h2>{seller.reviews.length ? seller.reviews.map((r,i)=><article className="inventory-row" key={i}><div><strong>{r.buyer} · ★ {r.rating}</strong><p>{r.body}</p></div><small>{r.date}</small></article>):<p className="muted">No reviews yet.</p>}</section>
     </Layout>;
@@ -49,7 +49,7 @@ export default function Buyer({section, products=[],seller,impact,impactDemo=fal
             <div><dt>E-waste diverted</dt><dd>{referenceNumber.format(Number(impactExample.mass))} kg × {impactExample.diversionFactor} ≈ <strong>{impactExample.waste} kg</strong></dd></div>
             <div><dt>CO₂e avoided</dt><dd>{referenceNumber.format(Number(impactExample.productionCo2))} kg CO₂e × {impactExample.carbonFactor} × {impactExample.batteryHealth}% ≈ <strong>{impactExample.co2} kg CO₂e</strong></dd></div>
           </dl>
-          <p className="muted">The example uses the reference values stored with this simulated order.</p>
+          <p className="muted">The example uses the reference values stored with this sample order.</p>
         </article>}
       </section>
       {(!impactDemo||leaderboard.length>0)&&<section className="panel"><h2>Environmental leaderboard</h2>{leaderboard.length?<div className="table-scroll"><table><thead><tr>{['Position','Member','E-waste diverted (kg)','CO₂e avoided (kg)'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{leaderboard.map((r,i)=><tr key={r.name}><td>{i+1}</td><td>{r.name}</td><td>{r.waste}</td><td>{r.co2}</td></tr>)}</tbody></table></div>:<p className="muted">The leaderboard will show participating members after their first eligible purchase or sale.</p>}</section>}

@@ -20,7 +20,7 @@ class ListingRequest extends FormRequest
             'title' => 'required|string|max:150', 'description' => 'required|string|max:5000',
             'condition' => ['required', Rule::in(DeviceListing::CONDITIONS)],
             'price' => 'required|integer|between:1000,10000000000',
-            'images' => 'required|array|min:1|max:5', 'images.*' => 'required|image|mimes:jpeg,png,webp|max:6144|dimensions:max_width=4000,max_height=4000',
+            'images' => 'required|array|min:1|max:5', 'images.*' => 'required|image|mimes:jpeg,png,webp|max:6144|dimensions:max_width=4700,max_height=4700',
         ];
     }
 }
