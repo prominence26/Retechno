@@ -1,0 +1,14 @@
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+
+// Photos come in every shape, so crop them all to the same box.
+.photo-card {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.photo-thumb {
+    width: 72px;
+    height: 56px;
+    object-fit: cover;
+}
