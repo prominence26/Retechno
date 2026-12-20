@@ -3,13 +3,28 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DeviceReferenceProfile extends Model
 {
-    protected $guarded = [];
-    protected $hidden = ['serial_pattern'];
-    protected $casts = ['ram_options' => 'array', 'storage_options' => 'array', 'configurations' => 'array',
-        'mass_kg' => 'decimal:6', 'carbon_kg' => 'decimal:6', 'active' => 'boolean', 'demo' => 'boolean'];
-    public function device() { return $this->belongsTo(DeviceModel::class, 'device_model_id'); }
-    public function source() { return $this->belongsTo(HardwareReferenceSource::class, 'hardware_reference_source_id'); }
+    protected $fillable = [
+        'device_model_id',
+        'ram_options',
+        'storage_options',
+        'architecture',
+        'mass_kg',
+        'carbon_kg',
+    ];
+
+    public const ARCHITECTURES = ['ARM64', 'x86-64', 'None'];
+
+    protected $casts = [
+        'ram_options' => 'array',
+        'storage_options' => 'array',
+    ];
+
+    public function deviceModel(): BelongsTo
+    {
+        return $this->belongsTo(DeviceModel::class);
+    }
 }

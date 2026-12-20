@@ -2,47 +2,75 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Services\GreenImpactCalculator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class DeviceListing extends Model
 {
     use SoftDeletes;
 
-    protected $guarded = [];
-    protected $hidden = ['serial', 'serial_fingerprint'];
-    public const CONDITIONS = ['like_new', 'excellent', 'good', 'fair', 'for_parts'];
+    public const CONDITIONS = [
+        'like_new' => 'Like new',
+        'excellent' => 'Excellent',
+        'good' => 'Good',
+        'fair' => 'Fair',
+        'for_parts' => 'For parts',
+    ];
 
-    protected function casts(): array
+    protected $fillable = [
+        'seller_id',
+        'device_model_id',
+        'title',
+        'description',
+        'condition',
+        'price',
+        'ram',
+        'storage',
+        'architecture',
+        'battery_health',
+        'status',
+    ];
+
+    // Listings that buyers can see: active, and the seller is not suspended.
+    public function scopeAvailable(Builder $query): Builder
     {
-        return ['serial' => 'encrypted', 'demo' => 'boolean', 'featured' => 'boolean', 'price' => 'integer'];
+        return $query->where('status', 'active')
+            ->whereHas('seller', fn ($seller) => $seller->whereNull('suspended_at'));
     }
 
-    public function scopePubliclyAvailable(Builder $query): Builder
+    public function seller(): BelongsTo
     {
-        $query->where('device_listings.status', 'active')
-            ->where('device_listings.verification_status', 'verified')
-            ->whereHas('seller', fn (Builder $seller) => $seller->whereNull('suspended_at'))
-            ->whereHas('category', fn (Builder $category) => $category->where('enabled', true));
-        if (! \App\Services\DeploymentPreview::catalog()) {
-            $query->where('device_listings.demo', false);
-        }
-        return $query;
+        return $this->belongsTo(User::class, 'seller_id');
     }
 
-    public function canBeDeleted(): bool
+    public function deviceModel(): BelongsTo
     {
-        return in_array($this->status, ['active', 'archived', 'cancelled'], true) && ! $this->orderItems()->exists();
+        return $this->belongsTo(DeviceModel::class);
     }
 
-    public function seller() { return $this->belongsTo(User::class, 'seller_id'); }
-    public function reference() { return $this->belongsTo(DeviceReferenceProfile::class, 'device_reference_profile_id'); }
-    public function category() { return $this->belongsTo(DeviceCategory::class, 'device_category_id'); }
-    public function images() { return $this->hasMany(ListingImage::class)->orderBy('position'); }
-    public function ledger() { return $this->hasOne(EnvironmentalLedger::class); }
-    public function history() { return $this->hasMany(ListingStatusHistory::class); }
-    public function conversations() { return $this->hasMany(Conversation::class); }
-    public function orderItems() { return $this->hasMany(OrderItem::class); }
-    public function recentConversation() { return $this->hasOne(Conversation::class)->latestOfMany('updated_at'); }
+    public function images(): HasMany
+    {
+        return $this->hasMany(ListingImage::class);
+    }
+
+    public function orderItem(): HasOne
+    {
+        return $this->hasOne(OrderItem::class);
+    }
+
+    // Used as $listing->waste_kg and $listings->sum('waste_kg')
+    public function getWasteKgAttribute(): float
+    {
+        return (new GreenImpactCalculator)->wasteKg($this);
+    }
+
+    public function getCo2KgAttribute(): float
+    {
+        return (new GreenImpactCalculator)->co2Kg($this);
+    }
 }

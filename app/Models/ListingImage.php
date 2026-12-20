@@ -3,14 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ListingImage extends Model
 {
-    protected $guarded = [];
-    public $timestamps = false;
+    protected $fillable = ['device_listing_id', 'path'];
+
+    public function listing(): BelongsTo
+    {
+        return $this->belongsTo(DeviceListing::class, 'device_listing_id');
+    }
+
     public function getUrlAttribute(): string
     {
-        return str_starts_with($this->path, 'demo/') ? '/images/'.$this->path : '/listing-images/'.$this->id;
+        return asset('storage/'.$this->path);
     }
-    public function listing() { return $this->belongsTo(DeviceListing::class, 'device_listing_id'); }
 }

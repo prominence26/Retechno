@@ -3,14 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
-    protected $guarded = [];
-    public $timestamps = false;
-    protected $casts = ['completed_at' => 'datetime'];
-    public function order() { return $this->belongsTo(Order::class); }
-    public function listing() { return $this->belongsTo(DeviceListing::class, 'device_listing_id'); }
-    public function shipment() { return $this->hasOne(Shipment::class); }
-    public function review() { return $this->hasOne(SellerReview::class); }
+    protected $fillable = ['order_id', 'device_listing_id', 'price'];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function listing(): BelongsTo
+    {
+        return $this->belongsTo(DeviceListing::class, 'device_listing_id')->withTrashed();
+    }
 }
