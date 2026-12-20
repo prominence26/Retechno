@@ -63,6 +63,6 @@
         <label for="images" class="form-label">Photos {{ $listing->exists ? '(optional, replaces the current photos)' : '' }}</label>
         <input type="file" id="images" name="images[]" multiple accept="image/jpeg,image/png,image/webp" class="form-control {{ $errors->has('images') || $errors->has('images.*') ? 'is-invalid' : '' }}">
         <div class="invalid-feedback">{{ $errors->first('images') ?: $errors->first('images.*') }}</div>
-        <div class="form-text">Up to 5 JPG, PNG or WebP photos, at most 1.5 MB each.</div>
+        <div class="form-text">Up to 5 JPG, PNG or WebP photos, at most 1.5 MB each.{{ $errors->any() ? ' Choose your photos again, the browser clears them after an error.' : '' }}</div>
     </div>
 </div>

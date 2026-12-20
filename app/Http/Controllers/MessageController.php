@@ -12,7 +12,7 @@ class MessageController extends Controller
     {
         $this->authorize('view', $conversation);
 
-        $validated = $request->validate(['body' => 'required|string|max:2000']);
+        $validated = $request->validate(['body' => 'required|string|max:2000'], [], ['body' => 'message']);
 
         $conversation->messages()->create($validated + ['sender_id' => Auth::id()]);
         $conversation->touch(); // moves the conversation to the top of the list

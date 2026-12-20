@@ -17,3 +17,8 @@
 .pre-line {
     white-space: pre-line;
 }
+
+// Keeps the hidden "Actions" heading inside the scrolling table on phones.
+.table-responsive {
+    position: relative;
+}
