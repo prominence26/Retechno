@@ -1,16 +1,22 @@
 <?php
+
 namespace Database\Seeders;
 
-use App\Models\DeviceCategory;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    public const CATEGORIES = ['smartphone' => 'Smartphones', 'laptop' => 'Laptops', 'tablet' => 'Tablets',
-        'lcd' => 'LCD', 'battery' => 'Batteries', 'camera' => 'Cameras', 'back-cover' => 'Back Covers', 'other-electronics' => 'Other Electronics'];
-
+    // Parents first: a listing needs a seller and a device model, an order needs a listing.
     public function run(): void
     {
-        foreach (self::CATEGORIES as $slug => $name) DeviceCategory::firstOrCreate(['slug' => $slug], ['name' => $name]);
+        $this->call([
+            UserSeeder::class,
+            DeviceCategorySeeder::class,
+            DeviceModelSeeder::class,
+            DeviceListingSeeder::class,
+            ConversationSeeder::class,
+            OrderSeeder::class,
+            ListingReportSeeder::class,
+        ]);
     }
 }
