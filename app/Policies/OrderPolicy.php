@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Policies;
 
 use App\Models\Order;
@@ -8,6 +9,17 @@ class OrderPolicy
 {
     public function view(User $user, Order $order): bool
     {
-        return ! $user->suspended_at && ($user->id === $order->buyer_id || $order->items()->where('seller_id', $user->id)->exists());
+        return $user->id === $order->buyer_id || $user->id === $order->seller_id;
+    }
+
+    public function ship(User $user, Order $order): bool
+    {
+        return $user->id === $order->seller_id;
+    }
+
+    // The buyer completes the order, and then may review it.
+    public function complete(User $user, Order $order): bool
+    {
+        return $user->id === $order->buyer_id;
     }
 }

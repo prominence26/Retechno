@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Policies;
 
 use App\Models\Conversation;
@@ -8,6 +9,6 @@ class ConversationPolicy
 {
     public function view(User $user, Conversation $conversation): bool
     {
-        return ! $user->suspended_at && in_array($user->id, [$conversation->buyer_id, $conversation->seller_id], true);
+        return $user->id === $conversation->buyer_id || $user->id === $conversation->seller_id;
     }
 }
