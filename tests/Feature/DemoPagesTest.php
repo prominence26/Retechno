@@ -4,16 +4,18 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class DemoPagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected $seed = true;
-
     public function test_every_page_opens_with_the_demo_data(): void
     {
+        Storage::fake('public');
+        $this->seed();
+
         $pages = [
             '' => ['/', '/listings?q=phone&min_price=1000', '/listings/1', '/sellers/2', '/impacts', '/login', '/register', '/password/reset'],
             'buyer' => ['/home', '/listings/1', '/saved-listings', '/comparisons', '/cart-items', '/orders', '/conversations', '/conversations/1', '/profiles/edit'],
