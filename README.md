@@ -86,15 +86,6 @@ Run the tests with `php artisan test`. They use a temporary SQLite database, so 
 | Second seller | seller2@retechno.test | retechno123 |
 | Buyer | buyer@retechno.test | retechno123 |
 
-## Contributions
-
-| Name | Parts of the project |
-|---|---|
-| Alden Viriya Tanudjaja | |
-| Hilal Ihsan Ramadhan | |
-| Jonathan Gho | |
-| Kenji Malvin | |
-
 ## More documents
 
 - [docs/DEPLOY.md](docs/DEPLOY.md): how to put the app on Vercel and Neon
