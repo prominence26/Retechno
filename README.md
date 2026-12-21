@@ -2,7 +2,7 @@
 
 A web marketplace for second-hand electronics and spare parts.
 
-Live site: https://retecho-prominence26.vercel.app/ (the address keeps the old spelling)
+Live site: https://retechno-laravel11.vercel.app/
 
 ## The problem
 
